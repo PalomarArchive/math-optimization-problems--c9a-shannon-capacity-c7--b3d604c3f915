@@ -1,0 +1,20 @@
+Shannon Capacity of C_7 Lower Bound Formalization (C_9a, 700D Independent Set)
+Copyright (c) 2026 G. Du
+
+This repository includes data and substitution rules adapted from:
+
+  spectra-research/shannon-capacity-lean
+  Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam
+  Licensed under the Apache License, Version 2.0
+  Source commit: aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
+  - ShannonBounds/BaseC7Data.lean (5D base independent sets I0, X, PH, PV, private pairs)
+  - ShannonBounds/Substitutions.lean (binary substitution rule S2a)
+  - ShannonBounds/TerminalCodes.lean (4-block terminal code K4a)
+
+Modifications in this work:
+  - Newly constructed flat side codes for lengths k = 3..9 over the 8-letter alphabet
+    {B,N,A,D,O,H,V,Z} (extending the 700-dimensional flat side-code framework of E. Inan,
+    2026, doi:10.5281/zenodo.24517880, with the eighth symbol Z across all lengths k = 3..9)
+  - Re-optimized 4-block factored template assignment and 106-node block DAG in dimension 700
+  - Standalone Lean 4.36.0 module-system formalization proving the existence of an explicit
+    independent set in C_7^{\boxtimes 700} with |S|^{1/700} > 3.2588407947990178053791872645941782299736
