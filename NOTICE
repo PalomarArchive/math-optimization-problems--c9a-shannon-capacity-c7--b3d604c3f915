@@ -1,20 +1,55 @@
-Shannon Capacity of C_7 Lower Bound Formalization (C_9a, 700D Independent Set)
+Shannon Capacity of C_7 Lower Bound Formalization (entry 9a, 700D Independent Set)
 Copyright (c) 2026 G. Du
 
-This repository includes data and substitution rules adapted from:
+1. Apache-2.0 Upstream Components
+---------------------------------
+This repository adapts 5-dimensional base independent sets and substitution /
+terminal-code tables from:
 
   spectra-research/shannon-capacity-lean
   Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam
   Licensed under the Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
   Source commit: aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
   - ShannonBounds/BaseC7Data.lean (5D base independent sets I0, X, PH, PV, private pairs)
-  - ShannonBounds/Substitutions.lean (binary substitution rule S2a)
-  - ShannonBounds/TerminalCodes.lean (4-block terminal code K4a)
+  - ShannonBounds/Substitutions.lean (substitution rules S2a and S3b)
+  - ShannonBounds/TerminalCodes.lean (4-block terminal code K4a, 49 words)
 
-Modifications in this work:
-  - Newly constructed flat side codes for lengths k = 3..9 over the 8-letter alphabet
-    {B,N,A,D,O,H,V,Z} (extending the 700-dimensional flat side-code framework of E. Inan,
-    2026, doi:10.5281/zenodo.24517880, with the eighth symbol Z across all lengths k = 3..9)
-  - Re-optimized 4-block factored template assignment and 106-node block DAG in dimension 700
-  - Standalone Lean 4.36.0 module-system formalization proving the existence of an explicit
-    independent set in C_7^{\boxtimes 700} with |S|^{1/700} > 3.2588407947990178053791872645941782299736
+Affected files in this repository (modified / transcribed into Lean 4.36.0):
+  - lower-bound-lean/C9a/Grid5D.lean
+  - lower-bound-lean/C9a/Seed5D.lean
+  - lower-bound-lean/C9a/Exchange10DData.lean
+  - lower-bound-lean/C9a/Exchange10D.lean
+  - lower-bound-lean/C9a/BlockDAG.lean
+
+2. CC BY 4.0 Upstream Data
+--------------------------
+The 272 dropped ordered pairs (`dropChunks`) and 272 added ordered pairs
+(`addChunks`) in `lower-bound-lean/C9a/Exchange10DData.lean` (used in
+`lower-bound-lean/C9a/Exchange10D.lean`) are reused from:
+
+  Emirhan Inan, `emirhaninan/shannon-capacity-c7`, file `c7/exchanges.txt`
+  https://github.com/emirhaninan/shannon-capacity-c7
+  DOI: https://doi.org/10.5281/zenodo.24517880
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Modifications: the 272 dropped pairs and 272 added pairs from `c7/exchanges.txt`
+were sorted, split into fixed-size chunks, and transcribed into Lean natural-number
+lists (`dropChunks` and `addChunks`); the underlying pair sets are unchanged.
+
+3. Additional Prior Mathematical Factors
+----------------------------------------
+The eighth 322-point 5D factor `Z = (N \ {4092, 15643}) U {6494, 15685}` in
+`lower-bound-lean/C9a/Seed5D.lean` (`regChunks7`) previously appeared in
+[C7Edit2026] and [LVfa2026] (see `lower-bound-lean/formalization.yaml`).
+
+4. Summary of Modifications by G. Du
+------------------------------------
+  - Revised flat side-code word lists for lengths k = 3..9 (`C9a/SideCodes3to7.lean`,
+    `C9a/SideCode8.lean`, `C9a/SideCode9*.lean`) using the factor `Z`.
+  - Revised concrete factor choices, template realizations, and 106-node DAG
+    schedule over the BPZ S3b/K4a outer structure (`C9a/BlockDAG.lean`).
+  - Lean 4.36.0 trie verifier, algebraic independence framework, and 14-step
+    integer 700th-power bound (`C9a/Trie.lean`, `C9a/Framework.lean`,
+    `C9a/PowerBound.lean`, `Solution.lean`).

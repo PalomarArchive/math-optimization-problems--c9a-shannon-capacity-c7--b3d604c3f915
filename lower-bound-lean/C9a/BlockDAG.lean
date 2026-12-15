@@ -7,6 +7,19 @@ public import C9a.SideCode9
 
 @[expose] public section
 
+/-!
+106-node construction DAG, 8 templates (`tmpl0`–`tmpl7`, corresponding to BPZ `S3b`
+classes `B, V, H, D, A, N, N, A`), and 49 four-template products (`prodSet5 ×4`,
+following BPZ `K4a`) assembling `finalSet` in dimension 700.
+
+Attribution & Modifications (Apache-2.0 §4(b)):
+Outer substitution label structure (`S3b` triples and 49-word `K4a` terminal code) is
+adapted from `ShannonBounds/Substitutions.lean` and `ShannonBounds/TerminalCodes.lean` in
+`spectra-research/shannon-capacity-lean` (Copyright (c) 2026 Pjotr Buys, Sven Polak,
+Jeroen Zuiddam, Apache-2.0, commit `aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`). Concrete
+factor choices, side codes, 106-node DAG schedule, and Lean 4.36.0 structural cardinality
+proofs were constructed by G. Du (2026).
+-/
 
 namespace ShannonC7C9aLB
 

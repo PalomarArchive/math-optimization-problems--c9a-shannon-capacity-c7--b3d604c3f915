@@ -4,6 +4,12 @@ public import C9a.Trie
 
 @[expose] public section
 
+/-!
+5-dimensional base-7 coordinate decoding and grid-parity predicates.
+Adapted from `ShannonBounds/BaseC7Data.lean` in `spectra-research/shannon-capacity-lean`
+(Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam, Apache-2.0, commit
+`aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`); modified by G. Du (2026).
+-/
 
 namespace ShannonC7C9aLB
 

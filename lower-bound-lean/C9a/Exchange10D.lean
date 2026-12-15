@@ -4,6 +4,14 @@ public import C9a.Exchange10DData
 
 @[expose] public section
 
+/-!
+10-dimensional `S2a` substitution and exchange verification (size 134,753; safe subset 27,512).
+Adapted from `ShannonBounds/Substitutions.lean` (`S2a`) in `spectra-research/shannon-capacity-lean`
+(Copyright (c) 2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam, Apache-2.0, commit
+`aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`) combined with Emirhan Inan's 272-pair exchange
+data (`c7/exchanges.txt`, CC BY 4.0, `doi:10.5281/zenodo.24517880`); modified by G. Du (2026).
+-/
+
 namespace ShannonC7C9aLB
 
 open scoped Classical

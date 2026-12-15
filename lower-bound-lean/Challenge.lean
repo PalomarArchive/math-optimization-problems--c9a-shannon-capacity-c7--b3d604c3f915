@@ -5,10 +5,11 @@ public import Mathlib.Data.Finset.Card
 @[expose] public section
 
 /-!
-Canonical definitions for a finite-dimensional independent-set witness in the
-700-fold strong graph product `C_7^{\boxtimes 700}` certifying
+Definitions for a 700-dimensional independent-set witness in the 700th strong
+graph power `C_7^{\boxtimes 700}` certifying
 `|S|^{1/700} > 3.2588407947990178053791872645941782299736`
-(which directly implies `C_9a = Θ(C_7) > 3.2588407947990178053791872645941782299736`).
+(which implies the corresponding lower bound for `C_9 = Θ(C_7)`,
+`teorth/optimizationproblems` entry `9a`).
 -/
 
 namespace ShannonC7C9aLB
@@ -25,8 +26,7 @@ def StrongAdj {n : ℕ} (u v : Fin n → Fin 7) : Prop :=
 def IsIndepSet (n : ℕ) (S : Finset (Fin n → Fin 7)) : Prop :=
   ∀ u ∈ S, ∀ v ∈ S, ¬ StrongAdj u v
 
-/-- Target theorem: existence of an independent set `S ⊆ (Fin 700 → Fin 7)` in
-`C_7^{\boxtimes 700}` certifying `|S|^{1/700} > 3.2588407947990178053791872645941782299736`. -/
+/-- Existence of an independent set in `C_7^{\boxtimes 700}` exceeding the stated rate. -/
 def TargetStatement : Prop :=
   ∃ S : Finset (Fin 700 → Fin 7),
     IsIndepSet 700 S ∧
@@ -35,6 +35,6 @@ def TargetStatement : Prop :=
 
 end ShannonC7C9aLB
 
-/-- Target theorem for the `C_9a` Shannon capacity lower bound. -/
+/-- Comparator challenge placeholder. The proof is provided in `Solution.lean`. -/
 theorem solution : ShannonC7C9aLB.TargetStatement := by
   sorry

@@ -2,20 +2,16 @@
 version: "v0.4"
 
 project:
-  name: "Unconditional 700-Dimensional Lower Bound 3.258840794799 on the Shannon Capacity of C_7 (C_9a)"
+  name: "A 700-Dimensional Construction for the Shannon Capacity of C_7"
   description: >-
-    Self-contained unconditional Lean 4.36.0 and Mathlib v4.36.0 formalization
-    constructing an explicit independent set S in the 700-fold strong graph
-    product C_7^{box 700} with exact 360-digit cardinality M certifying
-    |S|^{1/700} > 3.2588407947990178053791872645941782299736 (constant 9a in
-    teorth/optimizationproblems). Adapts the Apache-2.0 5D base independent sets
-    and S2a/K4a substitution rules of Buys-Polak-Zuiddam (2026, arXiv:2607.29681,
-    spectra-research/shannon-capacity-lean) together with the 700-dimensional
-    flat side-code framework of Inan (2026, doi:10.5281/zenodo.24517880),
-    newly constructing 8-letter ({B,N,A,D,O,H,V,Z}) flat side codes for all
-    lengths k = 3..9 and a re-optimized 106-node 4-block factored DAG,
-    verified under standard axioms [propext, Classical.choice, Quot.sound]
-    without native_decide.
+    We construct an explicit independent set S in the 700th strong power of
+    the 7-cycle C_7 with exact 360-digit cardinality M certifying
+    |S|^{1/700} > 3.2588407947990178053791872645941782299736
+    (teorth/optimizationproblems entry 9a, C_9 = Theta(C_7)). Building on the
+    BPZ 5D base regions and S2a/S3b/K4a outer structure, Inan's 272-pair 10D
+    exchange set and flat side-code framework, and the 322-point factor Z from
+    [C7Edit2026]/[LVfa2026], this formalization uses revised k = 3..9 flat side
+    codes and a 106-node construction DAG verified in Lean 4.
   authors:
     - "G. Du"
   license: "Apache-2.0"
@@ -39,34 +35,56 @@ sources:
       - "Jeroen Zuiddam"
     id: "arxiv:2607.29681"
     type: "paper"
-    location: "arXiv:2607.29681 (2026); Lean 4 repository spectra-research/shannon-capacity-lean commit aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
+    location: "arXiv:2607.29681 (2026)"
+    license: "CC-BY-4.0"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Describes the 5D C_7 base independent sets and S2a/S3b/K4a substitution
+      framework achieving 3.258805369885... in the 200th strong power of C_7
+      ([BPZ2026]).
+  - title: "spectra-research/shannon-capacity-lean"
+    authors:
+      - "Pjotr Buys"
+      - "Sven Polak"
+      - "Jeroen Zuiddam"
+    id: "https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
+    type: "other"
+    location: "https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
     license: "Apache-2.0"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive upstream source [BPZ2026] providing the Apache-2.0 5D C_7 base
-      independent sets (I0, X, PH, PV, private pairs) and S2a/K4a substitution
-      framework (certifying 3.258805369885... in C_7^{box 200}). This repository
-      adapts that 5D base seed and substitution framework under explicit
-      Apache-2.0 attribution in NOTICE, and newly constructs and verifies
-      trie-indexed flat side codes of lengths k = 3..9, a 106-node 4-block
-      factored 700D DAG, and an exact 14-step integer 700th-power certificate
-      proving |S|^{1/700} > 3.2588407947990178053791872645941782299736.
+      Apache-2.0 Lean 4 repository providing BaseC7Data.lean (5D base sets),
+      Substitutions.lean (S2a and S3b), and TerminalCodes.lean (49-word K4a)
+      adapted in C9a/Grid5D.lean, Seed5D.lean, Exchange10DData.lean,
+      Exchange10D.lean, and BlockDAG.lean (see NOTICE).
   - title: "Certificates for new lower bounds on the Shannon capacity of C_7 and C_13"
     authors:
-      - "E. Inan"
+      - "Emirhan Inan"
     id: "doi:10.5281/zenodo.24517880"
     type: "other"
-    location: "https://doi.org/10.5281/zenodo.24517880"
+    location: "https://github.com/emirhaninan/shannon-capacity-c7"
+    license: "CC-BY-4.0"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive upstream source [Ina2026] introducing 700-dimensional flat
-      label side codes of lengths k = 3..9 over copies of the BPZ base gadget
-      (achieving 3.2588405876...*). This formalization adapts the flat
-      side-code architecture, extends the alphabet with the eighth 5D region
-      symbol Z across all k = 3..9, and replaces the outer layout with a
-      106-node 4-block factored DAG.
+      Introduces 700-dimensional flat label side codes of lengths k = 3..9
+      (candidate lower bound 3.2588405876...*, [Ina2026]). The 272 dropped and
+      272 added 10D exchange pairs from c7/exchanges.txt (CC BY 4.0) are
+      transcribed verbatim in C9a/Exchange10DData.lean (see NOTICE).
+  - title: "Improved 700-dimensional lower bound for the Shannon capacity of C_7 using factor Z"
+    authors:
+      - "LVfa"
+    id: "https://github.com/LVfa/c7-shannon-capacity/tree/49bbfc1cb79f2ab570b1b6644fefd1facd610851"
+    type: "other"
+    location: "https://github.com/LVfa/c7-shannon-capacity/tree/49bbfc1cb79f2ab570b1b6644fefd1facd610851"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Candidate lower bound > 3.2588407400...* ([LVfa2026]); records the
+      322-point factor Z = (N \ {4092, 15643}) U {6494, 15685} (also appearing
+      in [C7Edit2026]) used here across side codes of lengths k = 3..9.
   - title: "Strengthening recursive constructions for zero-error Shannon capacity"
     authors:
       - "Ravi Tandon"
@@ -75,7 +93,7 @@ sources:
     location: "arXiv:2608.30273 (2026)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Heterogeneous recursive lower bound 3.25883262... in C_7^{box 500} ([Tan2026])."
+    note: "Heterogeneous recursive lower bound 3.25883262... in the 500th strong power of C_7 ([Tan2026])."
   - title: "A recursive construction improving the lower bound on the Shannon capacity of C_7"
     authors:
       - "Y. Gao"
@@ -84,7 +102,7 @@ sources:
     location: "arXiv:2607.27869 (2026)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Recursive product construction achieving 3.258789153908... in C_7^{box 200} ([Gao2026])."
+    note: "Recursive product construction achieving 3.258789153908... in the 200th strong power of C_7 ([Gao2026])."
   - title: "New lower bound on the Shannon capacity of C_7 from circular graphs"
     authors:
       - "Sven Polak"
@@ -94,7 +112,7 @@ sources:
     location: "Information Processing Letters 143 (2019), 37-40 (arXiv:1808.07438)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Size-367 independent set in C_7^{box 5} giving 367^{1/5} approx. 3.2579 ([PS2018])."
+    note: "Size-367 independent set in the 5th strong power of C_7 giving 367^{1/5} approx. 3.2579 ([PS2018])."
   - title: "Conditional physical fragmentation: an improved C7 lower bound"
     authors:
       - "Zach Sparks"
@@ -103,7 +121,7 @@ sources:
     location: "https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/tree/1445683bc145445cfd1bcb7753782479565e2a9e/updates/2026-12-07"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior 700D candidate lower bound > 3.258840746644975107662540776574* ([SparksC7X0022026])."
+    note: "Candidate 700D lower bound > 3.258840746644975107662540776574 listed by optimizationproblems (limited independent verification; [SparksC7X0022026])."
   - title: "An improved 700-coordinate lower bound for the Shannon capacity of the seven-cycle via joint multi-row factor refinement"
     authors:
       - "Reid Ryo Kawane"
@@ -112,43 +130,45 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25129482"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior 700D candidate lower bound > 3.258840747759329015143042308943* ([KawaneC72026])."
-  - title: "Shannon capacity of the 7-cycle constant C_9a (teorth/optimizationproblems)"
+    note: "Candidate 700D lower bound > 3.258840747759329015143042308943 listed by optimizationproblems (limited independent verification; [KawaneC72026])."
+  - title: "Optimization Constants in Mathematics: Entry 9a (Shannon capacity of C_7, C_9 = Theta(C_7))"
     contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
       - name: "Terence Tao"
         role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/9a.html"
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/9a.md"
     relationship: "background"
-    note: "Problem definition and historical lower-bound table for C_9a = Theta(C_7)."
+    note: "Problem definition and historical lower-bound table for C_9 = Theta(C_7) (entry 9a, including [C7Edit2026])."
 
 related_formalizations:
   - id: "https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
     relationship: "builds-on"
     note: >-
-      Adapts the Apache-2.0 5D base independent sets and S2a/K4a substitution
-      framework of Buys-Polak-Zuiddam (2026) to upgraded k=3..9 flat side codes
-      and a 4-block factored 700D DAG.
+      Adapts the Apache-2.0 5D base independent sets and S2a/S3b/K4a
+      substitution tables of Buys-Polak-Zuiddam (2026) with different flat
+      side-code lists for k = 3..9 and a 106-node 4-block factored 700D DAG.
 
 automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline combinatorial search optimized the k = 3..9 flat side codes
-        and 106-node 4-block factored DAG schedule outside Lean; separately,
-        AI-assisted Lean 4.36.0 formalization and tactic synthesis built the
-        trie independence checker, algebraic substitution framework, 700D
-        DAG assembly, and 14-step exact integer 700th-power certification
-        (using decide, simp, omega, ring, and linarith).
+        Offline combinatorial search selected the k = 3..9 flat side-code word
+        lists and 106-node DAG schedule outside Lean (search scripts not
+        included). AI tools assisted with Lean implementation and proof
+        development.
 
 status:
   scope: >-
-    Complete end-to-end unconditional proof of ShannonC7C9aLB.TargetStatement:
-    existence of an explicit Finset (Fin 700 -> Fin 7) independent set S in
-    C_7^{box 700} with 32588407947990178053791872645941782299736^700 <
-    S.card * 10^(40*700), verified in pure Lean 4.36.0 module format without
-    native_decide or custom axioms, where Solution does not import Challenge.
+    Proof of ShannonC7C9aLB.TargetStatement: existence of an explicit
+    Finset (Fin 700 -> Fin 7) independent set S in the 700th strong power of
+    C_7 with 32588407947990178053791872645941782299736^700 < S.card * 10^(40*700).
+    The sorry_count of 0 excludes the deliberate Comparator placeholder in
+    Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -170,12 +190,10 @@ fidelity:
   divergences: >-
     Challenge.lean states the finite-dimensional independent-set existence and
     exact natural-number 700th-power inequality directly on Fin 700 -> Fin 7
-    rather than defining the real-valued supremum Theta(C_7); by definition
-    Theta(C_7) >= |S|^{1/700} follows immediately. Limitation: does not
-    determine the exact value of Theta(C_7).
+    rather than defining the real-valued supremum C_9 = Theta(C_7). The
+    capacity lower bound follows from the supremum definition over strong
+    powers.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+  notes: "No independent referee report is included."

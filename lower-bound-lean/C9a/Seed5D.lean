@@ -4,6 +4,20 @@ public import C9a.Grid5D
 
 @[expose] public section
 
+/-!
+5-dimensional base regions (`regChunks0`–`regChunks7`) indexed by `Fin 8`:
+`0 = B (359)`, `1 = N (322)`, `2 = A (19)`, `3 = D (26)`, `4 = O (8)`, `5 = H (8)`,
+`6 = V (8)`, `7 = Z (322)`.
+
+Attribution & Modifications (Apache-2.0 §4(b)):
+- Regions `0..6` (`B, N, A, D, O, H, V`) are adapted from `ShannonBounds/BaseC7Data.lean`
+  in `spectra-research/shannon-capacity-lean` (Copyright (c) 2026 Pjotr Buys, Sven Polak,
+  Jeroen Zuiddam, Apache-2.0, commit `aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`), modified
+  and transcribed into chunked Lean 4.36.0 lists by G. Du (2026).
+- Region `7` (`Z = (N \ {4092, 15643}) ∪ {6494, 15685}`, parity profile `(322, 322, 208, 204)`)
+  is the 322-point factor previously appearing in `[C7Edit2026]` and `[LVfa2026]`.
+-/
+
 namespace ShannonC7C9aLB
 
 open scoped Classical

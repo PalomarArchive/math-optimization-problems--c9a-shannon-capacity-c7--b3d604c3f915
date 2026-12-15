@@ -4,6 +4,21 @@ public import C9a.Seed5D
 
 @[expose] public section
 
+/-!
+10-dimensional grid data and 272-pair exchange lists (`dropChunks`, `addChunks`).
+
+Attribution & Modifications:
+- Base grid structures are adapted from `spectra-research/shannon-capacity-lean`
+  (`ShannonBounds/BaseC7Data.lean` and `ShannonBounds/Substitutions.lean`, Copyright (c)
+  2026 Pjotr Buys, Sven Polak, Jeroen Zuiddam, Apache-2.0, commit
+  `aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`); modified by G. Du (2026).
+- The 272 dropped ordered pairs (`dropChunks`) and 272 added ordered pairs (`addChunks`)
+  are reused from Emirhan Inan, `emirhaninan/shannon-capacity-c7`, file `c7/exchanges.txt`
+  (https://doi.org/10.5281/zenodo.24517880), licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The pair lists were sorted, chunked, and
+  transcribed into Lean by G. Du (2026) with the underlying pair sets unchanged.
+-/
+
 namespace ShannonC7C9aLB
 
 open scoped Classical
